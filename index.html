@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snakey</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Overlay de inicio -->
+  <div id="overlay">
+    <h1>🐍 Snakey</h1>
+    <button id="startBtn">Iniciar Juego</button>
+  </div>
+
+  <!-- Modal de Game Over -->
+  <div id="gameOverModal">
+    <div class="modal-content">
+      <p id="gameOverMessage"></p>
+      <button id="restartBtn">Reiniciar</button>
+    </div>
+  </div>
+
+  <!-- Canvas de juego -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Puntaje -->
+  <p id="score">Puntaje: 0</p>
+
+  <!-- Controles táctiles -->
+<div id="touchControls">
+  <button id="upBtn">⬆️</button>
+  <div>
+    <button id="leftBtn">⬅️</button>
+    <button id="downBtn">⬇️</button>
+    <button id="rightBtn">➡️</button>
+  </div>
+</div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+

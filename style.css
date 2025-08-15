@@ -1,0 +1,167 @@
+/* Fondo y estructura general */
+body, html {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff0f5; /* fondo rosa pastel */
+}
+
+/* Canvas ocupa toda la pantalla */
+#gameCanvas {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+}
+
+/* Overlay de inicio */
+#overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255, 182, 193, 0.5); /* rosa pastel translúcido */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+#overlay h1 {
+  font-size: 3rem;
+  color: #ff66aa;
+  margin-bottom: 1rem;
+}
+
+#startBtn {
+  background: linear-gradient(135deg, #ff9aa2, #ffb6b9);
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  padding: 0.8rem 1.8rem;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+  transition: all 0.3s ease;
+}
+
+#startBtn:hover {
+  background: linear-gradient(135deg, #ffb6b9, #ff9aa2);
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(255, 105, 180, 0.4);
+}
+
+/* Puntaje */
+#score {
+  position: fixed;
+  top: 10px;
+  right: 15px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #ff66aa;
+  z-index: 1200;
+}
+
+/* Modal de Game Over */
+#gameOverModal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.3); /* fondo difuminado */
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contenido del modal */
+.modal-content {
+  background: #fff0f5;
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(255, 182, 193, 0.5);
+  max-width: 300px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Mensaje de game over */
+#gameOverMessage {
+  font-size: 1.1rem;
+  color: #d6336c;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+/* Botón Reiniciar */
+#restartBtn {
+  background: linear-gradient(135deg, #ff9aa2, #ffb6b9);
+  border: none;
+  color: white;
+  font-size: 1rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+  transition: all 0.3s ease;
+}
+
+#restartBtn:hover {
+  background: linear-gradient(135deg, #ffb6b9, #ff9aa2);
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(255, 105, 180, 0.4);
+}
+
+/* Animación modal */
+@keyframes fadeIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Controles táctiles para móviles */
+#touchControls {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#touchControls button {
+  background: linear-gradient(135deg, #ffb6b9, #ff9aa2);
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 1.5rem;
+  color: white;
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+  cursor: pointer;
+}
+
+#touchControls > div {
+  display: flex;
+  gap: 10px;
+}
+@media (min-width: 768px) {
+  #touchControls {
+    display: none;
+  }
+}
+body {
+  touch-action: none;
+}
+
